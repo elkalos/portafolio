@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carlos Pérez | DevOps</title>
+
+<style>
+:root {
+    --bg: #0f111a;
+    --card: #1a1d2e;
+    --text: #e4e6f1;
+    --accent: #1530B3;
+    --accent-light: #1f3fe0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+}
+
+/* NAVBAR */
+nav {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    background: rgba(15,17,26,0.8);
+    backdrop-filter: blur(10px);
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    z-index: 1000;
+}
+
+nav h2 {
+    color: var(--accent);
+}
+
+nav ul {
+    display: flex;
+    gap: 20px;
+    list-style: none;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text);
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: var(--accent);
+}
+
+/* HERO */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 50px;
+    padding: 120px 20px 60px;
+    flex-wrap: wrap;
+}
+
+.hero img {
+    width: 220px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid var(--accent);
+    box-shadow: 0 0 25px rgba(21,48,179,0.5);
+}
+
+.hero-text h1 {
+    font-size: 2.5rem;
+}
+
+.hero-text span {
+    color: var(--accent);
+}
+
+.hero-text p {
+    margin-top: 10px;
+    color: #aaa;
+}
+
+/* SECCIONES */
+section {
+    max-width: 1000px;
+    margin: auto;
+    padding: 60px 20px;
+}
+
+h2 {
+    color: var(--accent);
+    margin-bottom: 20px;
+}
+
+/* SKILLS */
+.skills {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.skill {
+    padding: 10px 18px;
+    border-radius: 20px;
+    border: 1px solid var(--accent);
+    transition: 0.3s;
+}
+
+.skill:hover {
+    background: var(--accent);
+}
+
+/* CARDS */
+.projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: var(--card);
+    padding: 25px;
+    border-radius: 15px;
+    transition: 0.4s;
+    position: relative;
+    overflow: hidden;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(21,48,179,0.4), transparent);
+    top: -100%;
+    left: 0;
+    transition: 0.5s;
+}
+
+.card:hover::before {
+    top: 100%;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 30px;
+    border-top: 1px solid #222;
+}
+
+footer a {
+    color: var(--accent);
+}
+
+/* ANIMACIONES */
+.fade {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: 0.6s ease;
+}
+
+.fade.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* RESPONSIVE */
+@media(max-width: 768px) {
+    .hero {
+        text-align: center;
+    }
+}
+</style>
+
+</head>
+<body>
+
+<nav>
+    <h2>Carlos</h2>
+    <ul>
+        <li><a href="#about">Sobre mí</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Proyectos</a></li>
+    </ul>
+</nav>
+
+<section class="hero">
+    
+    <div class="hero-text">
+        <h1>Carlos <span>Pérez</span></h1>
+        <p>Aprendiendo DevOps 🚀</p>
+    </div>
+</section>
+
+<section id="about" class="fade">
+    <h2>Sobre mí</h2>
+    <p>
+        Soy estudiante de ingeniería en sistemas y estudiante de seguridad de sistemas.
+        Me estoy especializando en el área de DevOps, automatización y tecnologías modernas.
+    </p>
+</section>
+
+<section id="skills" class="fade">
+    <h2>Skills que voy a aprender</h2>
+    <div class="skills">
+        <div class="skill">Linux</div>
+        <div class="skill">Redes</div>
+        <div class="skill">Python</div>
+    </div>
+</section>
+
+<section id="projects" class="fade">
+    <h2>Proyectos</h2>
+    <div class="projects">
+        <div class="card">
+            <h3>Proyecto 1</h3>
+            <p>Próximamente...</p>
+        </div>
+        <div class="card">
+            <h3>Proyecto 2</h3>
+            <p>Próximamente...</p>
+        </div>
+        <div class="card">
+            <h3>Proyecto 3</h3>
+            <p>Próximamente...</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>GitHub: <a href="https://github.com/elkalos" target="_blank">github.com/elkalos</a></p>
+</footer>
+
+<script>
+// Animación al hacer scroll
+const faders = document.querySelectorAll('.fade');
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if(entry.isIntersecting){
+            entry.target.classList.add('visible');
+        }
+    });
+});
+
+faders.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
